@@ -1,0 +1,412 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Noto Sans Bengali', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', 'Noto Sans Bengali', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: #eef2ff;
+    color: #0f172a;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gem / Glass Main Panel Depth */
+.gem-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 0 0 rgba(148, 163, 184, 0.16),
+    0 22px 48px -14px rgba(15, 23, 42, 0.14),
+    0 6px 16px -6px rgba(15, 23, 42, 0.08);
+}
+
+/* Light 3D Tactile Gem Buttons */
+.btn-gem {
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.42),
+    0 5px 0 0 rgba(15, 23, 42, 0.2),
+    0 12px 22px -8px rgba(15, 23, 42, 0.22);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease;
+}
+
+.btn-gem:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.3),
+    0 2px 0 0 rgba(15, 23, 42, 0.2),
+    0 4px 10px -4px rgba(15, 23, 42, 0.15);
+}
+
+.btn-gem-soft {
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+    0 3px 0 0 rgba(203, 213, 225, 0.85),
+    0 6px 14px -6px rgba(15, 23, 42, 0.08);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.btn-gem-soft:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 1px 0 0 rgba(203, 213, 225, 0.85);
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes turnSlide {
+  from {
+    opacity: 0;
+    transform: translateX(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes lotteryStep {
+  from {
+    opacity: 0.4;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gemShine {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  85% { transform: translateX(3px); }
+}
+
+@keyframes lifeFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.88);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(0deg) scale(0.8);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(90px) rotate(140deg) scale(0.95);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-turn-slide {
+  animation: turnSlide 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-lottery-step {
+  animation: lotteryStep 95ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gem-shine {
+  animation: gemShine 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-wrong-shake {
+  animation: wrongShake 380ms ease-in-out both;
+}
+
+.animate-life-float {
+  animation: lifeFloat 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-confetti {
+  animation: confettiFall 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-enter,
+  .animate-turn-slide,
+  .animate-lottery-step,
+  .animate-gem-shine,
+  .animate-wrong-shake,
+  .animate-life-float,
+  .animate-confetti {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   UI_VERSION_2 — Rich Luminous Gem-Party Design System
+   ============================================================================ */
+
+.v2-stage-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(246, 248, 255, 0.94) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    inset 0 -3px 0 0 rgba(148, 163, 184, 0.14),
+    0 28px 60px -16px rgba(9, 11, 36, 0.48),
+    0 8px 20px -8px rgba(9, 11, 36, 0.25);
+}
+
+.v2-glass-bar {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.v2-btn-3d {
+  position: relative;
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 0 0 rgba(15, 23, 42, 0.18),
+    0 6px 0 0 rgba(15, 23, 42, 0.28),
+    0 14px 26px -8px rgba(15, 23, 42, 0.35);
+  transition:
+    transform 110ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.v2-btn-3d:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.28),
+    0 2px 0 0 rgba(15, 23, 42, 0.28),
+    0 4px 10px -4px rgba(15, 23, 42, 0.22);
+}
+
+@keyframes v2OrbDrift {
+  0% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-46%, 18px, 0) scale(1.06);
+  }
+}
+
+@keyframes v2DiamondFloat {
+  0% {
+    transform: translateY(0) rotate(45deg);
+  }
+  100% {
+    transform: translateY(-14px) rotate(53deg);
+  }
+}
+
+@keyframes v2HeartBeat {
+  0% {
+    transform: scale(0.85);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes v2LotteryBlur {
+  0% {
+    opacity: 0.45;
+    transform: translateY(12px) scale(0.97);
+    filter: blur(0.6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes v2ClueReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-v2-orb {
+  animation: v2OrbDrift 12s ease-in-out infinite alternate;
+}
+
+.animate-v2-diamond {
+  animation: v2DiamondFloat 9s ease-in-out infinite alternate;
+}
+
+.animate-v2-heartbeat {
+  animation: v2HeartBeat 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-v2-lottery {
+  animation: v2LotteryBlur 85ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-v2-clue {
+  animation: v2ClueReveal 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-v2-orb,
+  .animate-v2-diamond,
+  .animate-v2-heartbeat,
+  .animate-v2-lottery,
+  .animate-v2-clue {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   Life Partner Choose — Guardian-Style RED INFORMATION Energy Bar
+   ============================================================================ */
+
+@keyframes redGuardianPulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 0 rgba(254, 202, 202, 0.55),
+      inset 0 -2px 8px 0 rgba(127, 29, 29, 0.7),
+      0 0 18px 2px rgba(220, 38, 38, 0.55),
+      0 0 40px 4px rgba(239, 68, 68, 0.3);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 0 rgba(254, 226, 226, 0.78),
+      inset 0 -2px 10px 0 rgba(127, 29, 29, 0.8),
+      0 0 26px 4px rgba(239, 68, 68, 0.78),
+      0 0 54px 8px rgba(220, 38, 38, 0.42);
+  }
+}
+
+@keyframes redGuardianSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.red-info-bar {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #991b1b 0%, #dc2626 24%, #ef4444 50%, #dc2626 76%, #991b1b 100%);
+  border: 1.5px solid rgba(254, 178, 178, 0.72);
+  box-shadow:
+    inset 0 1px 0 0 rgba(254, 202, 202, 0.6),
+    inset 0 -2px 8px 0 rgba(127, 29, 29, 0.75),
+    0 0 20px 2px rgba(220, 38, 38, 0.58),
+    0 0 44px 4px rgba(239, 68, 68, 0.32);
+  animation: redGuardianPulse 2.8s ease-in-out infinite;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease;
+}
+
+.red-info-bar:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.red-info-bar:active:not(:disabled) {
+  transform: scale(0.988);
+}
+
+.red-info-bar-sweep {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(254, 226, 226, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: redGuardianSweep 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .red-info-bar,
+  .red-info-bar-sweep {
+    animation: none;
+  }
+}
+

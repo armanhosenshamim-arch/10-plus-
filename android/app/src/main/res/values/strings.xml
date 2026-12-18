@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pass &amp; Guess</string>
+    <string name="title_activity_main">Pass &amp; Guess</string>
+    <string name="package_name">com.passandguess.app</string>
+    <string name="custom_url_scheme">com.passandguess.app</string>
+</resources>

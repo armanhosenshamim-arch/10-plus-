@@ -1,0 +1,6 @@
+{
+  "name": "Pass & Guess",
+  "description": "Simple, clean, offline party guessing game for 1 to 10 players taking turns on one phone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

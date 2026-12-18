@@ -1,0 +1,11 @@
+{
+	"appId": "com.passandguess.app",
+	"appName": "Pass & Guess",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"allowMixedContent": false
+	}
+}
